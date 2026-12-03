@@ -29,6 +29,28 @@ Issues should not be used as the main place to keep:
 - implementation plans
 - idea backlogs or concept memos
 
+## Issue Types And Tracking Epics
+
+Use `Epic` for a bounded outcome delivered through multiple child issues,
+`Task` for independently reviewable work, and `Bug` for an observed defect.
+The existing `Feature` type remains available for feature requests; a separate
+Feature hierarchy level is not required. Set parent/sub-issue relationships
+explicitly: assigning a type does not create a hierarchy.
+
+An Epic is a tracking exception to the single-task scope above. It must have a
+finite outcome, overall acceptance criteria, concrete child issues, and links
+to the relevant specs. Keep detailed design/rationale in specs, not in an open
+roadmap or idea-backlog issue. Close an Epic only after its required children
+have completed and the overall acceptance criteria are satisfied. Close child
+Tasks after their corresponding changes merge; do not use a child PR to close
+the parent Epic prematurely.
+
+Use labels for areas such as `skills`, `testing`, `data`, `docs`, and `mcp`.
+Use the existing `docs` label for this convention rather than adding another
+documentation label. Do not duplicate Epic/Task types as labels. Apply an area
+label only when the issue includes work in that area; leave unrelated existing
+labels and historical issues unchanged.
+
 ## Superpowers Documentation Policy
 
 For non-trivial changes, use Superpowers documentation before implementation.
