@@ -79,6 +79,17 @@ For normal development work:
 
 Keep changes narrow and reviewable.
 
+## Distributable Skills
+
+Skills may be maintained alongside the MCP server under `skills/`. Their
+installation and enablement remain separate from MCP configuration. Keep each
+distributed skill self-contained, with one maintained source for sample assets.
+
+For skill changes, verify both sample execution and real agent behavior when
+applicable. Record the actual client, model, available tools, and limitations;
+syntax validation or a successful render alone does not prove a skill works.
+Use isolated evaluation workspaces without modifying the user's global setup.
+
 ## Release Flow
 
 For repository releases such as `1.0.0`, use this sequence:

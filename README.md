@@ -6,6 +6,10 @@ rendering existing Topdrawer input files through an external `td` executable.
 The server exposes MCP tools, resources, and prompts for manual search,
 command lookup, script inspection, and render workflows.
 
+An optional [Topdrawer plotting skill](docs/plotting-skill.md) bundles runnable
+samples and guidance for iterative plotting in Codex and GitHub Copilot CLI.
+Install it separately from the MCP server; either can be used independently.
+
 Tools:
 
 - `search_manual` for case-insensitive substring search with line-numbered snippets
