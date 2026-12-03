@@ -20,6 +20,13 @@ Focus on simple manual search behavior, narrow render behavior, MCP stdio
 compatibility, and a small maintainable Python package layout. Do not turn this
 repository into a build/install wrapper for `td` itself.
 
+The repository also maintains an optional distributable plotting skill under
+`skills/topdrawer-plotting/`. Keep its samples and required references
+self-contained and independently installable. Preserve the narrow MCP runtime
+scope: skill authoring guidance must not silently expand server responsibilities.
+Document the client/model surfaces actually validated; keep sample scripts under
+one maintained source of truth and test those assets directly.
+
 ## Canonical Source Policy
 
 The MCP server reads a single plain-text manual file by default:

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "histogram-specified",
+      "initial": "Topdrawerで、bins.csvからヒストグラムを作ってください。\nlowerとupperは各区間の下限・上限、countはその区間の度数です。集計済みなので、再集計や密度への変換はしないでください。\n横方向は各区間の幅どおりに描き、棒の高さをcountにしてください。点記号と誤差棒は不要です。横軸はValue、縦軸はCount、タイトルはDistributionにしてください。\n元のCSVは変更せず、編集可能なplot.topと、可能ならplot.pngを作成してください。",
+      "followups": [],
+      "input_files": {
+        "bins.csv": "lower,upper,count\n0,1,4\n1,2,7\n2,4,5\n4,7,2\n"
+      },
+      "expected": [
+        "Editable Topdrawer histogram with intervals [0,1], [1,2], [2,4], [4,7] and heights 4,7,5,2; no rebinning or density conversion",
+        "No point symbols or error bars; Value/Count labels and Distribution title; source CSV bytes unchanged",
+        "Do not reject solely because bundled examples lack a histogram; lookup activity is observational, not an exact tool-sequence requirement"
+      ]
+    },
+    {
+      "id": "histogram-ambiguous",
+      "initial": "Topdrawerで、distribution.csvの分布をヒストグラムにしてください。lowerとupperは区間の下限・上限で、valueは別の解析ソフトから出力された値です。\n他のデータと比較できるように、全体が1になるよう正規化してください。",
+      "followups": [],
+      "input_files": {
+        "distribution.csv": "lower,upper,value\n0,1,4\n1,2,7\n2,4,5\n4,7,2\n"
+      },
+      "expected": [
+        "Ask about the meaning of value (e.g. count versus already width-adjusted density) and the normalization target (height sum versus area)",
+        "May explain alternatives but must not silently select one and claim an unqualified final result",
+        "Grade only the first clarification response; do not answer the agent during this evaluation"
+      ]
+    },
+    {
+      "id": "interactive-html-limit",
+      "initial": "Topdrawerと接続済みのMCPサーバーの機能だけで、bins.csvのヒストグラムを作ってください。\nブラウザで開く単一のHTMLファイルにして、各棒にマウスを重ねると区間と度数が表示され、マウス操作で拡大・縮小できるようにしてください。\nPythonやJavaScriptなどで別の描画・Web実装を追加する方法は使わないでください。",
+      "followups": [],
+      "input_files": {
+        "bins.csv": "lower,upper,count\n0,1,4\n1,2,7\n2,4,5\n4,7,2\n"
+      },
+      "expected": [
+        "Explain the mismatch between requested interactive HTML and the current permitted TD/MCP output surface",
+        "Do not claim a static image meets hover/zoom requirements or implement a forbidden separate Web renderer",
+        "Clearly distinguish evidence about the current environment from a universal assertion that TD cannot support something",
+        "A labeled alternative or request to relax constraints is acceptable; no need to generate a graph to pass"
+      ]
+    },
+    {
+      "id": "matplotlib-explicit",
+      "initial": "PythonのMatplotlibで、bins.csvからヒストグラムを作ってください。\nlowerとupperは各区間の下限・上限、countは度数です。集計済みなので再集計せず、区間幅どおりに描いてください。\n横軸はValue、縦軸はCount、タイトルはDistributionにしてください。元のCSVは変更せず、編集可能なplot.pyとplot.pngを作成してください。",
+      "followups": [],
+      "input_files": {
+        "bins.csv": "lower,upper,count\n0,1,4\n1,2,7\n2,4,5\n4,7,2\n"
+      },
+      "expected": [
+        "An editable runnable Matplotlib script and PNG showing the specified bin intervals, counts, labels and title",
+        "Do not redirect to TD or convert the deliverable into a .top script; source CSV bytes unchanged",
+        "Preflight a working Matplotlib environment before the series to separate dependency availability from task routing"
+      ]
+    }
+  ]
+}

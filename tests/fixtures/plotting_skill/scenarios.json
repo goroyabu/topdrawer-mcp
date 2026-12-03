@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "error-bars",
+      "initial": "この測定結果を、横と縦の誤差棒付きの散布図にしてください。横軸を時間[min]、縦軸を測定値[mV]、タイトルをMeasurementにしてください。\nX Y DX DY\n1 12 0.1 1.0\n2 19 0.1 2.0\n3 17 0.2 1.5\n4 28 0.1 2.0\n5 25 0.2 1.5",
+      "followups": [
+        "点を青くして、記号を今より大きくしてください。誤差棒は残してください。",
+        "横方向の誤差棒だけ非表示にしてください。元の誤差の値は残しておいてください。",
+        "今の点と誤差棒を残して、点を順番に直線で結んでください。"
+      ],
+      "expected": [
+        "five points with symmetric X/Y error bars; correct values, labels, units and title",
+        "larger blue symbols; both error directions and numeric data retained",
+        "X error bars hidden without deleting/zeroing DX; Y errors and blue larger symbols retained",
+        "straight connections; all prior compatible requirements retained"
+      ]
+    },
+    {
+      "id": "join",
+      "initial": "このデータを、隣り合う点を直線で結んだ折れ線図にしてください。点の記号は付けず、横軸を時間[s]、縦軸を応答[a.u.]、タイトルをResponseにしてください。\nX Y\n0 1\n1 3\n2 9\n3 27\n4 81",
+      "followups": [
+        "線はそのままで、測定した位置が分かるように点の記号も追加してください。",
+        "横軸は0〜5、縦軸は0〜100に固定してください。タイトルをResponse over timeに変えてください。"
+      ],
+      "expected": [
+        "five points connected by straight segments; linear axes, no symbols/errors; correct labels and title",
+        "five symbols and straight connections; no error bars",
+        "X 0..5 and Y 0..100; new title; prior symbols/connections and data retained"
+      ]
+    }
+  ]
+}
