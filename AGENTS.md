@@ -80,6 +80,11 @@ outside that scope.
   topics open as GitHub issues when they are not yet concrete tasks.
 - Capture roadmap, design, and requirements material in
   `docs/superpowers/specs/`.
+- A bounded tracking Epic may group concrete child issues when it has an
+  explicit outcome, overall acceptance criteria, and links to the specs. Keep
+  detailed design in specs and follow the type/label/closure rules in
+  `docs/development-workflow.md`; do not treat this exception as permission to
+  keep open-ended roadmap or idea-backlog issues.
 - Read `docs/superpowers/README.md` before interpreting individual
   Superpowers specs or plans.
 - A Superpowers spec does not need to be implementation-ready. It may record
