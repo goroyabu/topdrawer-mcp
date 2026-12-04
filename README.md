@@ -6,7 +6,7 @@ rendering existing Topdrawer input files through an external `td` executable.
 The server exposes MCP tools, resources, and prompts for manual search,
 command lookup, script inspection, and render workflows.
 
-An optional [Topdrawer plotting skill](docs/plotting-skill.md) bundles runnable
+An optional [Topdrawer plotting skill](docs/skill-installation.md) bundles runnable
 samples and guidance for iterative plotting in Codex and GitHub Copilot CLI.
 Install it separately from the MCP server; either can be used independently.
 
@@ -161,6 +161,26 @@ TD_EXECUTABLE_PATH=/path/to/td GS_EXECUTABLE_PATH=/path/to/gs uv run topdrawer-m
 When running through an MCP client, pass `TOPDRAWER_MANUAL_PATH`,
 `TD_EXECUTABLE_PATH`, and optionally `GS_EXECUTABLE_PATH` through the client's
 environment configuration rather than editing repository defaults.
+
+For input paths, script-authored device settings, PNG controls, and artifact
+consumption, see the skill's maintained [rendering guidance](skills/topdrawer-plotting/references/rendering.md).
+
+### Artifact Storage
+
+Generated MCP bundles contain the output, execution-time script, and metadata.
+The server uses the following optional environment settings:
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `TOPDRAWER_ARTIFACT_ROOT` | `topdrawer-mcp-artifacts` under the system temporary directory | Bundle storage root |
+| `TOPDRAWER_ARTIFACT_TTL_SECONDS` | `86400` | Lifetime in seconds |
+| `TOPDRAWER_ARTIFACT_MAX_BYTES` | `268435456` (256 MiB) | Retained storage limit |
+| `TOPDRAWER_ARTIFACT_MAX_COUNT` | `200` | Retained bundle-count limit |
+
+Cleanup runs when the artifact manager initializes and after bundle creation;
+reads reject expired artifacts. Capacity cleanup removes least-recently-accessed
+bundles. These are temporary outputs, not an archival service. Changing these
+settings does not install or configure the plotting skill.
 
 ### First Troubleshooting Step
 

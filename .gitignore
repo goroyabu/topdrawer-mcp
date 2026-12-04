@@ -11,3 +11,8 @@ data/index/
 tmp/
 dist/
 build/
+
+# Local working notes and workstation metadata
+/docs/superpowers/
+/.local-backup/
+.DS_Store

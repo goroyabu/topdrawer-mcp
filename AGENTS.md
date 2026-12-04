@@ -1,6 +1,6 @@
 # Repository Agent Guidance
 
-## Workflow Source
+## Workflow
 
 The source of truth for repository development workflow is:
 
@@ -10,7 +10,7 @@ Use `CONTRIBUTING.md` for human-oriented contribution steps. Use this file for
 repository-specific agent guidance, technical scope boundaries, and judgment
 rules that affect implementation choices.
 
-## Scope
+## Project Scope
 
 This repository maintains a minimal MCP server for agent-facing plain-text
 search over the Topdrawer manual and narrow runtime rendering of existing
@@ -27,7 +27,7 @@ scope: skill authoring guidance must not silently expand server responsibilities
 Document the client/model surfaces actually validated; keep sample scripts under
 one maintained source of truth and test those assets directly.
 
-## Canonical Source Policy
+## Reference Data
 
 The MCP server reads a single plain-text manual file by default:
 `data/topdrawer.txt`.
@@ -42,7 +42,7 @@ source policy and an agreed issue scope. Do not add broad preprocessing,
 structured indexing, command extraction, or source acquisition machinery
 outside that scope.
 
-## Documentation Consistency Rules
+## Documentation
 
 - Keep README focused on repository purpose, manual text location, render
   prerequisites, setup, and the supported MCP tools.
@@ -61,7 +61,7 @@ outside that scope.
 - Verify claims about passing behavior with actual command output before
   reporting success.
 
-## GitHub Write Operations
+## GitHub Operations
 
 - Treat GitHub MCP as read-only and use `gh` CLI for GitHub write operations.
 - When creating or editing issue bodies, pull request bodies, or long comments,
@@ -72,31 +72,27 @@ outside that scope.
   the long comment first from a temporary file and then run the final command
   separately.
 
-## Issue And Superpowers Boundaries
+## Planning and Records
 
-- Treat GitHub issues as concrete repository tasks, bugs, or operational
-  problems that are specific enough to act on directly.
-- Do not keep broad roadmap, requirements-analysis, or design-exploration
-  topics open as GitHub issues when they are not yet concrete tasks.
-- Capture roadmap, design, and requirements material in
-  `docs/superpowers/specs/`.
-- A bounded tracking Epic may group concrete child issues when it has an
-  explicit outcome, overall acceptance criteria, and links to the specs. Keep
-  detailed design in specs and follow the type/label/closure rules in
-  `docs/development-workflow.md`; do not treat this exception as permission to
-  keep open-ended roadmap or idea-backlog issues.
-- Read `docs/superpowers/README.md` before interpreting individual
-  Superpowers specs or plans.
-- A Superpowers spec does not need to be implementation-ready. It may record
-  roadmap intent, requirements analysis, or design questions when that is the
-  correct current maturity level.
-- Do not treat an individual Superpowers spec or plan as the source of truth
-  for current implementation status without checking code, tests, commits, or
-  merged pull requests.
-- Promote work from spec space into issue or plan space only when the task
-  becomes concrete enough to implement or verify independently.
+- Use concrete GitHub issues and PRs for public scope, acceptance criteria,
+  design decisions, implementation rationale, and verification context.
+- A bounded Epic may group concrete children under the type/label/closure rules
+  in `docs/development-workflow.md`; do not create an unbounded idea backlog.
+- Superpowers specs, plans, reports, and scratch records stay local and
+  uncommitted in ignored `docs/superpowers/`. Never require a local working note
+  as a public review reference, and do not move generated plans into another
+  tracked directory merely to publish them.
+- Preserve local notes and backups when removing historical tracked files. Use
+  commit-pinned GitHub links for historical context; check current code, tests,
+  and merged PRs before interpreting an old design as current behavior.
+- Put maintained developer/source policies in `docs/`. Put instructions and
+  references needed by a plotting agent inside `skills/topdrawer-plotting/`,
+  linked from its entrypoint and usable after independent installation.
+- Scale planning to the change; do not mandate Superpowers or two planning
+  files. Preserve explicit user review checkpoints without adding repeated
+  approval gates for already-authorized routine actions.
 
-## Change Discipline
+## Change Guidelines
 
 - Prefer narrow, reviewable changes over large undocumented rewrites.
 - Do not silently broaden scope from simple plain-text search into unrelated
