@@ -44,17 +44,15 @@ Resolve links relative to this skill directory, wherever it was installed.
 
 ## Optional Rendering
 
-When the TD MCP is connected, prefer `generate_topdrawer_png` for the working
-file. It returns an artifact manifest URI; follow its output resource to inspect
-the image. A workspace `output_path` can also be supplied when local image
-inspection is useful. Use `overwrite=true` only for a known generated output
-being updated; do not overwrite an unrelated user file.
+When rendering or diagnosing a rendering failure, read the bundled
+[rendering guidance](references/rendering.md). It describes the current optional
+TD MCP route, input/base-directory rules, device handling, artifact retrieval,
+and failure interpretation. Resolve it within the installed skill directory.
 
-Use `get_server_runtime_info` to separate missing `td`/Ghostscript or path
-configuration from a script error. Do not install dependencies or configure
-MCP merely because a render is unavailable. Without MCP, continue supported
-authoring from the bundled examples. Use another local renderer only if it is
-available and authorized; otherwise report "script saved; rendering unverified."
+Without MCP, continue supported authoring from the examples. Use another local
+renderer only if available and authorized; otherwise report "script saved;
+rendering unverified." Do not install dependencies or configure MCP merely
+because a render is unavailable.
 
 ## Keep The Scope Accurate
 

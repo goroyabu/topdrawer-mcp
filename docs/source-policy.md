@@ -130,3 +130,33 @@ command coverage in the first preprocessing pass.
 Future structured tools such as `lookup_section`, `lookup_command`, and
 `list_commands` should use deterministic preprocessing outputs rather than
 parsing raw manual sources at request time.
+
+
+## Command Entry Boundaries
+
+For maintained command lookup targets, follow the manual's section/subsection
+boundaries. Create a separate entry when the command or modifier has its own
+section; keep phrases documented only inside a parent command in that parent's
+reviewed guidance. For example, `SET POLAR` has a subsection, while `PLOT AXES`,
+`PLOT TITLE`, and `TITLE DATA` are not separate entries merely because those
+phrases occur in the manual. Add parent coverage only within the agreed scope.
+
+## Reviewed Guidance And Aliases
+
+`data/lookup/command-lookup-targets.json` selects canonical names, manual sections,
+command kinds, parent relationships, and explicit aliases.
+`data/lookup/command-lookup-reviewed.json` supplies maintained summaries, important
+rules, and option groups. Deterministic extraction combines those records with
+manual text, syntax, and source locations. The default runtime builds lookup
+data from the tracked inputs; it does not require a generated index file.
+
+Keep machine-extracted evidence distinct from reviewed explanation. Add guidance
+for a concrete supported workflow rather than duplicating the whole manual.
+`lookup_command` resolves canonical names and unique explicit aliases; it does
+not provide general shortest-unique-abbreviation resolution. Broader abbreviation
+support is a separate design decision, not implied by TD's language syntax.
+
+These are maintainer rules for updating reference data. Instructions for agents
+using the installed plotting skill belong in its `SKILL.md` and bundled
+references. A future standalone distribution must define its reproducible data
+inclusion/update path separately; this policy does not implement that bundle.

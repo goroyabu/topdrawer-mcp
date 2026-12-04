@@ -13,21 +13,15 @@ When workflow rules change, update this file first.
 
 ## Issue Policy
 
-GitHub issues are for problems that need to be fixed.
+Use GitHub issues for concrete tasks, bugs, and operational problems with a
+bounded outcome. Record the public scope, acceptance criteria, design decisions,
+and relevant investigation in the issue body or comments. Record implementation
+choices, verification, and review context in the pull request.
 
-Issues may cover:
-
-- bugs
-- implementation and documentation mismatches
-- workflow inconsistencies
-- other concrete problems that require correction
-
-Issues should not be used as the main place to keep:
-
-- requirements definitions
-- feature planning notes
-- implementation plans
-- idea backlogs or concept memos
+Keep open-ended ideas out of the actionable backlog until a concrete task can
+be defined. An existing issue or PR can retain historical discussion without
+turning every candidate idea into required work. A small correction does not
+need a separate issue when its PR provides sufficient context.
 
 ## Issue Types And Tracking Epics
 
@@ -39,8 +33,8 @@ explicitly: assigning a type does not create a hierarchy.
 
 An Epic is a tracking exception to the single-task scope above. It must have a
 finite outcome, overall acceptance criteria, concrete child issues, and links
-to the relevant specs. Keep detailed design/rationale in specs, not in an open
-roadmap or idea-backlog issue. Close an Epic only after its required children
+to relevant public issue/PR decisions. Keep it bounded rather than using it as
+an open-ended roadmap or idea backlog. Close an Epic only after its required children
 have completed and the overall acceptance criteria are satisfied. Close child
 Tasks after their corresponding changes merge; do not use a child PR to close
 the parent Epic prematurely.
@@ -51,39 +45,34 @@ documentation label. Do not duplicate Epic/Task types as labels. Apply an area
 label only when the issue includes work in that area; leave unrelated existing
 labels and historical issues unchanged.
 
-## Superpowers Documentation Policy
+## Planning And Public Records
 
-For non-trivial changes, use Superpowers documentation before implementation.
+Define the purpose, scope, and observable completion criteria before implementing
+substantive changes. Scale planning detail to the change: a focused issue or PR
+may be sufficient; complex changes may need a fuller design and implementation
+approach. Do not require two planning files or a particular planning tool for
+every change. Typo, comment, link, and formatting corrections can be explained
+in their PR without separate planning records.
 
-- Record intended behavior and requirements in `docs/superpowers/specs/`.
-- Record implementation steps in `docs/superpowers/plans/`.
-- Use GitHub issues to track the problem being solved, not the implementation
-  plan itself.
+Public decisions, rationale, and verification summaries belong in GitHub issues
+and PRs. Maintained documentation describes current behavior and recurring
+policies; it is not an archive of generated implementation plans.
 
-For this repository, the expected design flow for non-minor work is:
+Superpowers specifications, plans, evaluation reports, and other working notes
+stay local and uncommitted under `docs/superpowers/`. That directory is ignored,
+is not distributed, and must not be a required reference for users, reviewers,
+or installed skills. Publish the necessary explanation on GitHub rather than
+requiring access to a local note. Keep private or oversized raw evaluation traces
+local; retain reviewable public summaries and maintained test inputs separately.
 
-1. Identify the concrete problem.
-2. Record the intended change in a spec.
-3. Review and approve the spec direction before proceeding.
-4. Record the implementation approach in a plan.
-5. Implement, verify, and document the change.
+Previously published working records remain accessible in Git history. Use
+commit-pinned links for historical references, clearly distinguished from
+current contracts. Removing files from the tracked tree must preserve retained
+local copies; do not rewrite published history or discard backups.
 
-The intent is to keep design work ahead of implementation work.
-
-For non-trivial changes, do not treat the implementation plan as the place
-where the change is first defined. The spec should already capture the intended
-behavior and design direction before the plan is written.
-
-## Minor Change Exception
-
-The only changes that do not require spec/plan documentation are:
-
-- typo-only edits
-- comment-only edits
-- link-only edits
-- formatting-only edits
-
-All other changes require spec/plan documentation before implementation.
+Approval of an approach covers routine execution within that scope; planning
+phases do not introduce repeated approval gates. Respect explicit user review
+checkpoints, including requests to stop before committing or creating a PR.
 
 ## Contribution Flow
 
@@ -91,9 +80,9 @@ For normal development work:
 
 1. Start from `main`.
 2. Create a focused topic branch.
-3. Prepare the required spec/plan documents unless the change qualifies as a
-   minor-change exception.
-4. Review the spec and confirm the design direction before implementation.
+3. Establish the scope and completion criteria with proportionate planning.
+4. Record relevant decisions publicly and resolve material open questions before
+   implementation.
 5. Implement the change.
 6. Run the relevant verification steps.
 7. Update any required documentation.
@@ -155,14 +144,20 @@ Also check `README.md` when a change affects:
 - setup instructions
 - MCP tool surface
 
-## Record of Change Intent
+## Documentation Audiences And Change Intent
 
-Use each record for one purpose:
+- `README.md` and `docs/skill-installation.md`: purpose, setup, and installation.
+- `docs/development-workflow.md` and `docs/source-policy.md`: maintained developer
+  workflow and reference-data authoring policies.
+- `skills/topdrawer-plotting/SKILL.md` and its supporting references/assets:
+  instructions and resources needed while plotting. Keep installed-skill links
+  within the distributed skill; do not require the source checkout's `docs/`.
+- GitHub issues/PRs: public scope, design decisions, implementation rationale,
+  verification results, and review history.
+- Local ignored working notes: optional planning and scratch evidence, never a
+  substitute for public review context or maintained runtime guidance.
+- Commit messages: implementation history, using Conventional Commits.
 
-- issue: the problem to be fixed
-- spec: the intended behavior or design
-- plan: the implementation approach
-- commit message: the implementation history
-
-Do not use commit messages as the primary home for requirements or planning.
-Use Conventional Commits for commit subjects.
+Keep each maintained explanation in one source and link to it. Human-readable
+repository guides may link into the skill's references; do not maintain duplicate
+copies of the same runtime instructions.
