@@ -10,5 +10,4 @@
 ## Related
 
 - issue:
-- spec:
-- plan:
+- public design/decision discussion (issue or PR, if applicable):

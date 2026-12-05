@@ -24,28 +24,19 @@ Before making changes, read:
 - `AGENTS.md` for repository-specific agent guidance and policy
 - `docs/source-policy.md` for canonical manual source expectations
 
-If you are making a non-trivial change, write or update Superpowers documents
-before implementation:
-
-- specs in `docs/superpowers/specs/`
-- implementation plans in `docs/superpowers/plans/`
-
-Use GitHub issues for concrete problems that need to be fixed. Do not use
-issues as the main place to draft feature plans or requirement documents. The
-workflow rules for issues, planning, and documentation live in
-`docs/development-workflow.md`.
-
 ## Planning Changes
 
-For changes beyond typo, comment, link, or formatting-only edits:
+Before substantive changes, define the purpose, scope, and observable completion
+criteria. Record relevant investigation and design decisions in the related
+GitHub issue or PR, with detail proportionate to the change. A small correction
+can use its PR alone; separate specification and plan files are not mandatory.
+See `docs/development-workflow.md` for the canonical policy.
 
-- define the intended change in a spec document
-- write an implementation plan before editing code
-- keep the planned change focused and reviewable
-
-For small corrections limited to spelling, comments, links, or formatting,
-normal commit history is sufficient. See `docs/development-workflow.md` for the
-repository policy behind this distinction.
+Superpowers working specs, plans, and reports remain local and uncommitted in
+ignored `docs/superpowers/`. Publish the context reviewers need in GitHub instead
+of linking to a local-only file. Keep maintained current behavior and recurring
+policies in normal documentation, and plotting-agent guidance inside the
+independently installable skill.
 
 ## Development Workflow
 

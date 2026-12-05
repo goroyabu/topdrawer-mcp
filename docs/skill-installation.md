@@ -1,4 +1,4 @@
-# Topdrawer Plotting Skill
+# Installing the Topdrawer Plotting Skill
 
 The optional `topdrawer-plotting` Agent Skill helps an agent adapt a runnable
 example and refine the current `.top` script through conversation. It bundles
@@ -109,33 +109,22 @@ otherwise configured server for that invocation. Existing configurations are
 augmented by this flag, so also check `/mcp` for other active servers. See the
 [Copilot CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference).
 
-Use the [README](../README.md#render-prerequisites) for render prerequisites.
-Configure an absolute repository location for the server. The server
-must resolve `td` and, for PNG output, Ghostscript. Use explicit executable
-overrides when the client has a different PATH, and call
-`get_server_runtime_info` to diagnose missing prerequisites.
+Use the [README](../README.md#render-prerequisites) for executable setup and
+server configuration. In a restricted environment, set `UV_CACHE_DIR` in the MCP
+server's own environment when its nested `uv` process needs a writable cache.
+These settings are independent of installing or enabling the skill.
 
-For a nested `uv` process in a restricted environment, pass `UV_CACHE_DIR` in
-the MCP server's own environment, not just in the parent shell. A writable
-cache directory is required. The evaluation uses a temporary cache and explicit
-`TD_EXECUTABLE_PATH` / `GS_EXECUTABLE_PATH`; it does not change global settings.
+## Usage Guidance And Validation Scope
 
-The sample catalog tools currently return metadata only. The actual scripts
-for this skill are its bundled assets, not `get_manual_sample` responses.
+For plotting and editing, the installed skill's entrypoint routes the agent to
+its bundled [sample guidance](../skills/topdrawer-plotting/references/samples.md)
+and [rendering guidance](../skills/topdrawer-plotting/references/rendering.md).
+Those references travel with the copied skill; runtime use does not require
+this installation guide or the repository checkout.
 
-## Expected Outputs And Limits
-
-Ask for a plot, supply the column meanings, and then request changes in the
-same conversation. The agent should deliver an editable script, any required
-data, and a rendered artifact when possible, with an accurate verification
-statement. Samples use inline synthetic data, so no separate data file is needed.
-
-The installed legacy TD build may not support Japanese text in labels. The
-examples use English labels with units; the agent should disclose this fallback
-when a Japanese label cannot be rendered. The default sample device is
-PostScript with `ORIENTATION=3` for readable landscape PNG output. The MCP
-render tools manage the output filename.
-
-These two samples are starting points, not full command coverage. Broader chart
-families, advanced interpolation, and other Copilot product surfaces are not
-automatically validated by this skill's initial evaluation.
+The initial validation covered Codex CLI and GitHub Copilot CLI adapting the two
+sample families. See the [public evaluation summary](https://github.com/goroyabu/topdrawer-mcp/pull/66)
+for the actual clients, models, outcomes, and limitations. Broader chart families,
+advanced interpolation, and other client surfaces are not automatically
+validated. The standalone local reference/render route is future work in #63,
+#64, and #65, not functionality supplied by this documentation change.
