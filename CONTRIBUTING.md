@@ -30,6 +30,11 @@ Before making changes, read:
 - `AGENTS.md` for repository-specific agent guidance and policy
 - `docs/source-policy.md` for canonical manual source expectations
 
+For suspected security vulnerabilities, follow [SECURITY.md](SECURITY.md) and use
+the repository's private reporting channel. Do not include vulnerability details
+in public Issues or PRs. Ordinary defects and feature requests use the public
+Issue tracker.
+
 ## Planning
 
 Before substantive changes, define the purpose, scope, and observable completion
@@ -148,5 +153,6 @@ separate decisions; this guide does not define a new standalone distribution.
 
 - `docs/development-workflow.md`: workflow source of truth
 - `README.md`: runtime behavior, setup, and MCP tool surface
+- `SECURITY.md`: supported versions, private vulnerability reporting, and scope
 - `AGENTS.md`: repository-specific agent guidance
 - `docs/source-policy.md`: canonical manual-source decisions
