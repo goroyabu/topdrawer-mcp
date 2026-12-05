@@ -1,10 +1,16 @@
 # Contributing to topdrawer-mcp
 
-## Repository Scope
+## Project Scope
 
-This repository maintains a minimal MCP server for Topdrawer manual lookup and
-narrow runtime rendering of existing Topdrawer input. Keep contributions aligned
-with that scope.
+This repository maintains a Topdrawer plotting skill and a narrow MCP server
+for manual lookup and rendering. Keep the skill independently installable with
+its samples and task references; installation and enablement are separate from
+MCP configuration. The current skill supports sample-based authoring with an
+optional MCP reference/render route. A bundled standalone local lookup/render
+route is still planned work, not an available feature.
+
+Keep contributions aligned with the implemented scope in [README.md](README.md)
+and the [skill installation guide](docs/skill-installation.md).
 
 Contributions should preserve these boundaries:
 
@@ -24,7 +30,7 @@ Before making changes, read:
 - `AGENTS.md` for repository-specific agent guidance and policy
 - `docs/source-policy.md` for canonical manual source expectations
 
-## Planning Changes
+## Planning
 
 Before substantive changes, define the purpose, scope, and observable completion
 criteria. Record relevant investigation and design decisions in the related
@@ -40,10 +46,23 @@ independently installable skill.
 
 ## Development Workflow
 
-- Do not commit directly to `main` for normal development work.
-- Start from `main` and create a focused topic branch.
-- Keep each pull request scoped to one coherent change.
-- Prefer deleting merged topic branches when they are no longer needed.
+1. Start from an up-to-date `main` and create a focused topic branch named
+   `<type>/<short-kebab-summary>`, for example `docs/issue-69-development-workflow`.
+   Including an Issue number is optional.
+2. Implement one coherent change, verify it, and update relevant documentation.
+3. Open a PR against `main` and confirm required checks pass.
+4. Merge with a merge commit, preserving the PR boundary and individual commits.
+5. Verify the remote merge, synchronize local `main`, and remove the merged local
+   topic branch when no longer needed. Preserve local notes and unrelated work.
+
+Do not commit or push normal changes directly to `main`, or squash/rebase PRs
+into it. Remote head branches are deleted automatically; local synchronization
+and cleanup are still necessary. An agent needs explicit authorization to merge
+unless the user already authorized that PR's merge.
+
+See the [canonical contribution flow](docs/development-workflow.md#contribution-flow)
+for branch naming and cleanup details. Keep this guide a short practical entry
+point rather than duplicating the full policy.
 
 ## Testing and Verification
 
@@ -108,27 +127,24 @@ Before merging a pull request:
 - confirm any necessary documentation updates are included
 - use the repository pull request template
 - keep the title and labels useful for release notes
-- apply a release-note label when practical, such as `build`, `docs`, `data`,
-  `mcp`, or `release`
+- use applicable area labels from the [canonical issue and label policy](docs/development-workflow.md#issue-types-and-tracking-epics)
 
-If the pull request resolves an existing issue, link it so the issue closes when
-the branch merges to `main`. Only merge once the relevant verification and
-required documentation updates are already complete.
+Use a closing reference only when the PR completes the related Task or Bug;
+use a non-closing reference for partial fixes and parent Epics. Investigation,
+duplicate, and not-planned closures follow the [issue closure policy](docs/development-workflow.md#issue-close-policy).
 
 ## Releases
 
-When preparing a release:
+Prepare version metadata and relevant documentation in a focused release PR.
+After merge, confirm required CI passes on the resulting release commit before
+tagging it and creating the GitHub Release. Use GitHub-generated release notes.
 
-1. Merge the release pull request into `main`.
-2. Confirm CI on `main` passes.
-3. Update project/package version metadata if needed.
-4. Verify version-sensitive documentation if needed.
-5. Tag the release with the matching `vX.Y.Z` tag.
-6. Create the GitHub Release from the tag using generated notes.
+Follow the [canonical release flow](docs/development-workflow.md#release-flow)
+for the complete sequence, including `pyproject.toml` / `uv.lock` consistency
+and local cleanup. Component versioning and release-note categorization are
+separate decisions; this guide does not define a new standalone distribution.
 
-Use GitHub's generated release notes by default.
-
-## Related Documents
+## References
 
 - `docs/development-workflow.md`: workflow source of truth
 - `README.md`: runtime behavior, setup, and MCP tool surface

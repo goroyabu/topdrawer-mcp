@@ -34,9 +34,9 @@ explicitly: assigning a type does not create a hierarchy.
 An Epic is a tracking exception to the single-task scope above. It must have a
 finite outcome, overall acceptance criteria, concrete child issues, and links
 to relevant public issue/PR decisions. Keep it bounded rather than using it as
-an open-ended roadmap or idea backlog. Close an Epic only after its required children
-have completed and the overall acceptance criteria are satisfied. Close child
-Tasks after their corresponding changes merge; do not use a child PR to close
+an open-ended roadmap or idea backlog. Close an Epic only after its required
+children have completed and the overall acceptance criteria are satisfied.
+Apply the closure rules below to child Tasks; do not use a child PR to close
 the parent Epic prematurely.
 
 Use labels for areas such as `skills`, `testing`, `data`, `docs`, and `mcp`.
@@ -78,7 +78,7 @@ checkpoints, including requests to stop before committing or creating a PR.
 
 For normal development work:
 
-1. Start from `main`.
+1. Start from an up-to-date `main`.
 2. Create a focused topic branch.
 3. Establish the scope and completion criteria with proportionate planning.
 4. Record relevant decisions publicly and resolve material open questions before
@@ -86,9 +86,28 @@ For normal development work:
 5. Implement the change.
 6. Run the relevant verification steps.
 7. Update any required documentation.
-8. Open a pull request and link the related issue when applicable.
+8. Open a pull request against `main` and link the related issue when applicable.
+9. Confirm relevant verification and required GitHub checks pass before merging.
+10. Merge with a merge commit; do not squash or rebase PRs into `main`.
+11. Verify the remote merge, synchronize local `main`, and delete the merged
+    topic branch when it is no longer needed. Preserve unrelated branches,
+    local working notes, and backups.
 
-Keep changes narrow and reviewable.
+Keep changes narrow and reviewable. Do not commit or push normal development
+changes directly to `main`. Merge commits preserve PR boundaries and individual
+commits. Creating a PR does not authorize an agent to merge it; obtain explicit
+user authorization unless already granted for that PR.
+
+Name topic branches `<type>/<short-kebab-summary>`, using a descriptive type
+such as `feat`, `fix`, `docs`, `test`, `chore`, `ci`, or `release`. An Issue number
+is optional context after the type, for example
+`docs/issue-69-development-workflow`; it does not replace the descriptive name.
+This is a naming convention, not an additional CI gate.
+
+GitHub automatically deletes merged head branches. Fetch/prune stale remote
+references and remove only merged local topic branches that are no longer
+needed; automatic remote deletion does not synchronize the local checkout.
+Preserve retained files when switching or synchronizing branches.
 
 ## Distributable Skills
 
@@ -113,9 +132,12 @@ For repository releases such as `1.0.0`, use this sequence:
 5. Run the relevant verification for the release-preparation branch.
 6. Open and merge a pull request containing the version bump and any release
    workflow documentation updates.
-7. After the pull request is merged, create the release tag and GitHub Release
-   from the merged `main` state.
-8. Sync local branches and clean up the release branch after the release work
+7. Verify the remote merge and confirm required CI succeeds on the resulting
+   release commit on `main`.
+8. Create the matching `vX.Y.Z` tag on that verified commit and create the GitHub
+   Release from the tag, using GitHub-generated release notes. Do not tag an
+   unverified newer commit merely because `main` advanced in the meantime.
+9. Sync local branches and clean up the release branch after the release work
    is complete.
 
 Keep release changes narrow. Do not mix unrelated feature work into the
@@ -123,13 +145,25 @@ release-preparation branch.
 
 ## Issue Close Policy
 
-Issues close when the corresponding change is merged to `main`.
+For implementation or documentation work, close a Task or Bug when the change
+completing its scope is merged to `main`. A partial fix should reference the
+issue without a closing keyword. Before merge, the intended work, relevant
+verification, and necessary documentation must be complete.
 
-Before a change is ready to merge, all of the following must already be true:
+Not every issue requires a code or documentation PR:
 
-- the implementation is complete for the intended fix
-- the relevant verification has been run successfully
-- the necessary documentation updates are included
+- For duplicates, link the issue that tracks the work and explain the closure.
+- For work that will not be pursued, record the decision and reason; do not
+  describe it as an implemented fix.
+- For investigation-only tasks, publish findings, conclusions, and unresolved
+  limitations against the acceptance criteria. Close when those criteria are
+  satisfied; required document/code changes still need their corresponding PR.
+  Unresolved work within scope is not complete merely because investigation
+  stopped or an owner decision is still pending.
+
+Close an Epic only after all required child work and its overall acceptance
+criteria are satisfied. A child PR can close its Task while referencing the Epic
+without closing it.
 
 ## Documentation Check Requirements
 
