@@ -1,4 +1,4 @@
-# Preserve blank issues; typed-form policy remains a separate task.
+# Keep blank issues available alongside the typed forms.
 blank_issues_enabled: true
 contact_links:
   - name: Report a security vulnerability privately

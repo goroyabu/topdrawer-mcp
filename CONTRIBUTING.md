@@ -35,6 +35,15 @@ the repository's private reporting channel. Do not include vulnerability details
 in public Issues or PRs. Ordinary defects and feature requests use the public
 Issue tracker.
 
+### Choosing an Issue Type
+
+Use **Bug** for an observed defect, **Feature** for a concrete capability
+request, **Task** for bounded implementation/investigation/documentation work,
+and **Epic** for an outcome requiring multiple child Issues. The matching form
+sets the type; parent/dependency links and area labels are configured separately.
+Blank issues remain available. See the [canonical type and tracking guidance](docs/development-workflow.md#issue-types-and-tracking-epics)
+for the complete policy.
+
 ## Planning
 
 Before substantive changes, define the purpose, scope, and observable completion
@@ -134,7 +143,7 @@ Before merging a pull request:
 - keep the title and labels useful for release notes
 - use applicable area labels from the [canonical issue and label policy](docs/development-workflow.md#issue-types-and-tracking-epics)
 
-Use a closing reference only when the PR completes the related Task or Bug;
+Use a closing reference only when the PR completes the related Task, Bug, or Feature;
 use a non-closing reference for partial fixes and parent Epics. Investigation,
 duplicate, and not-planned closures follow the [issue closure policy](docs/development-workflow.md#issue-close-policy).
 

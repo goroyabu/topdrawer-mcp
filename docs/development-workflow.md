@@ -27,13 +27,23 @@ need a separate issue when its PR provides sufficient context.
 
 Use `Epic` for a bounded outcome delivered through multiple child issues,
 `Task` for independently reviewable work, and `Bug` for an observed defect.
-The existing `Feature` type remains available for feature requests; a separate
-Feature hierarchy level is not required. Set parent/sub-issue relationships
-explicitly: assigning a type does not create a hierarchy.
+Use `Feature` for a concrete request for a new capability or improvement: state
+the problem and desired behavior without requiring an implementation plan.
+A proposal does not imply approval or an implementation commitment. Types do
+not indicate priority or impose a fixed Epic/Feature/Task hierarchy.
+
+Use the matching Bug, Feature, Task, or Epic form in the Issue chooser. Forms
+set the Issue type and collect information proportionate to that kind of work;
+blank issues remain available. Set parent/sub-issue relationships and blocking
+dependencies explicitly. Body links do not create those relationships.
+Area labels, priority, assignees, and Project membership are separate metadata;
+forms do not assign them automatically. Use the private security contact in the
+chooser for suspected vulnerabilities rather than a public form.
 
 An Epic is a tracking exception to the single-task scope above. It must have a
-finite outcome, overall acceptance criteria, concrete child issues, and links
-to relevant public issue/PR decisions. Keep it bounded rather than using it as
+finite outcome, overall acceptance criteria, and existing child Issues or a
+concrete breakdown of planned child work, with links to relevant public
+issue/PR decisions. Keep it bounded rather than using it as
 an open-ended roadmap or idea backlog. Close an Epic only after its required
 children have completed and the overall acceptance criteria are satisfied.
 Apply the closure rules below to child Tasks; do not use a child PR to close
@@ -145,7 +155,7 @@ release-preparation branch.
 
 ## Issue Close Policy
 
-For implementation or documentation work, close a Task or Bug when the change
+For implementation or documentation work, close a Task, Bug, or Feature when the change
 completing its scope is merged to `main`. A partial fix should reference the
 issue without a closing keyword. Before merge, the intended work, relevant
 verification, and necessary documentation must be complete.

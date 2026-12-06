@@ -1,0 +1,49 @@
+name: Bug report
+description: Report an observed defect with reproduction details.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Describe an observed defect. Include only environment details relevant to the problem.
+
+        For suspected security vulnerabilities, use the [private reporting channel](https://github.com/goroyabu/topdrawer-mcp/security). Do not post vulnerability details in this public form.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the steps and minimal input. If reproduction is incomplete, describe what
+        you observed and tried, including the limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: If known, include the revision or installed skill source, operating system, and
+        relevant configuration. Include TD, Ghostscript, client, or model versions only when they
+        matter.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs and supporting material
+      description: Add relevant output, screenshots, or a minimal example. Remove credentials and
+        unrelated private data.
+    validations:
+      required: false
