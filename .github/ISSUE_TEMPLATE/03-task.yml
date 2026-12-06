@@ -1,0 +1,47 @@
+name: Task
+description: Define a bounded implementation, investigation, or documentation task.
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Describe independently actionable work. Mentioning parent or dependency Issues below does not set those relationships; configure the actual Issue relationships separately.
+
+        For suspected security vulnerabilities, use the [private reporting channel](https://github.com/goroyabu/topdrawer-mcp/security). Do not post vulnerability details in this public form.
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behavior or need
+      description: Describe the current situation or the question that requires investigation.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: What should be changed, documented, or learned?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: State what this task covers and what it intentionally excludes.
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: Completion criteria
+      description: Describe observable completion checks. For investigation, specify the findings
+        or decision needed; code changes are not always required.
+    validations:
+      required: true
+  - type: textarea
+    id: relationships
+    attributes:
+      label: Relationships and references
+      description: Link a parent, prerequisites, related Issues, or public decisions if known. Omit
+        if none are known. Body links do not configure parent/dependency metadata.
+    validations:
+      required: false

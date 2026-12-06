@@ -1,0 +1,46 @@
+name: Epic
+description: Track a bounded outcome delivered through concrete child work.
+type: Epic
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Define a finite outcome, not a permanent category. Child work may be planned before child Issues exist. Set actual parent/sub-issue relationships separately; text links alone do not create the hierarchy.
+
+        For suspected security vulnerabilities, use the [private reporting channel](https://github.com/goroyabu/topdrawer-mcp/security). Do not post vulnerability details in this public form.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What overall result should this Epic deliver?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: Define the boundary and what is excluded.
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: Overall completion criteria
+      description: How will the overall result be verified after the required child work is complete?
+    validations:
+      required: true
+  - type: textarea
+    id: children
+    attributes:
+      label: Child work
+      description: List existing child Issues or a concrete breakdown of planned tasks. You do not
+        need to create every child Issue before opening this Epic.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Related decisions and references
+      description: Link relevant public discussions, decisions, or related work if available.
+    validations:
+      required: false

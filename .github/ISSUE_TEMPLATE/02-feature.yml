@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a concrete new capability or improvement.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Describe the problem and desired capability. A proposal does not imply approval or an implementation commitment; an implementation plan is not required.
+
+        For suspected security vulnerabilities, use the [private reporting channel](https://github.com/goroyabu/topdrawer-mcp/security). Do not post vulnerability details in this public form.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Who needs this, and what concrete problem or limitation would it address?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+      description: Describe what should become possible, with an example if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What existing approach or other solution have you considered?
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and success indicators
+      description: Add useful examples, benefits, constraints, or signs that the improvement would
+        help. Detailed acceptance criteria are not required at this stage.
+    validations:
+      required: false
