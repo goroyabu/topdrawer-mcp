@@ -30,5 +30,47 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Run tests
-        run: uv run --extra test pytest
+      - name: Prepare Python test environment
+        id: python_dependencies
+        run: uv sync --locked --extra test
+
+      - name: Prepare Inspector
+        id: inspector_dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/inspector" --no-audit --no-fund @modelcontextprotocol/inspector@0.21.2
+          echo "TOPDRAWER_TEST_INSPECTOR_BIN=$RUNNER_TEMP/inspector/node_modules/.bin/mcp-inspector" >> "$GITHUB_ENV"
+
+      - name: Run required non-render tests
+        id: tests
+        run: uv run --no-sync pytest -m 'not render' --require-inspector -ra --junitxml="$RUNNER_TEMP/pytest-required.xml"
+
+      - name: Check required coverage
+        id: coverage
+        if: always() && steps.tests.outcome != 'skipped'
+        run: uv run --no-sync python tests/support/check_required_results.py "$RUNNER_TEMP/pytest-required.xml"
+
+      - name: Check wheel installation
+        id: package
+        run: bash tests/support/package_smoke.sh
+
+      - name: Summarize verification
+        if: always()
+        env:
+          PYTHON_BOOTSTRAP: ${{ steps.python_dependencies.outcome }}
+          INSPECTOR_BOOTSTRAP: ${{ steps.inspector_dependencies.outcome }}
+          TEST_RESULT: ${{ steps.tests.outcome }}
+          COVERAGE_RESULT: ${{ steps.coverage.outcome }}
+          PACKAGE_RESULT: ${{ steps.package.outcome }}
+        run: |
+          {
+            echo '## Verification scope'
+            echo '| Tier | Result |'
+            echo '| --- | --- |'
+            echo "| Python bootstrap | $PYTHON_BOOTSTRAP |"
+            echo "| Inspector bootstrap | $INSPECTOR_BOOTSTRAP |"
+            echo "| Non-render pytest | $TEST_RESULT |"
+            echo "| Required coverage (zero skips) | $COVERAGE_RESULT |"
+            echo "| Wheel installation smoke | $PACKAGE_RESULT |"
+            echo '| Actual TD/Ghostscript rendering | Not run; excluded from this CI |'
+            echo '| Authenticated agent evaluation | Not run |'
+          } >> "$GITHUB_STEP_SUMMARY"

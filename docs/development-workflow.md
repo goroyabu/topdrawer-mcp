@@ -130,6 +130,46 @@ applicable. Record the actual client, model, available tools, and limitations;
 syntax validation or a successful render alone does not prove a skill works.
 Use isolated evaluation workspaces without modifying the user's global setup.
 
+## Verification Tiers
+
+The required GitHub check remains `Pytest`. PR and main CI prepare the locked
+Python test environment and Inspector 0.21.2 before running the non-render
+pytest selection. Required coverage includes unit/data checks, plotting skill
+bundle integrity, evaluation-input structure, and non-render MCP integration.
+The job also builds a wheel and checks its installation in a fresh temporary
+environment outside the checkout. This smoke check covers imports and console
+entries, not bundled manual data or rendering from an installed package.
+
+Tests retain the `unit` and `integration` markers. `inspector` identifies tests
+requiring the prepared MCP Inspector; `render` identifies actual drawing tests,
+including those using Inspector. CI selects `not render`, uses
+`--require-inspector`, and rejects any skipped selected test. Test counts may
+change; the guarantee is the selected coverage, not a fixed number of tests.
+The Actions summary reports bootstrap, test, required-coverage, and package
+outcomes separately, with rendering and agent evaluation marked not run.
+
+For ordinary local pytest runs, absent optional prerequisites may skip with a
+reason. `--require-inspector` and `--require-render` make absence fail for selected
+tests in their respective tiers. Invalid explicit executable overrides always
+fail. Once a process is attempted, nonzero exits, timeouts, malformed responses,
+and assertion failures are failures, including in optional local runs. Inspector
+calls have a 30-second deadline after dependency preparation; tests do not
+install Inspector or download dependencies during each call.
+
+Actual TD/Ghostscript rendering remains a separate local verification tier.
+Use the existing application executable resolution, including
+`TD_EXECUTABLE_PATH` and `GS_EXECUTABLE_PATH`; PostScript-only cases need TD but
+not Ghostscript. Prepare dependencies explicitly before requiring this tier.
+Successful file generation does not by itself establish visual correctness.
+
+Bundle validation checks required metadata and maintained Markdown local-file
+links in a copied skill directory. It does not interpret instructions or prove
+agent behavior. Evaluation-fixture checks validate input structure; they do
+not execute conversations. Run authenticated Codex/Copilot evaluations
+separately when applicable and record actual client/model/runtime evidence.
+Do not infer these guarantees from a green CI check or run them automatically
+in public CI. See README for executable local verification commands.
+
 ## Release Flow
 
 For repository releases such as `1.0.0`, use this sequence:
