@@ -524,23 +524,56 @@ reverse_lookup_commands -> lookup_command -> search_manual if needed
 
 ## Test
 
-Run the full test suite:
+Run the local suite, allowing missing optional prerequisites to skip:
 
 ```bash
-uv run --extra test pytest
+uv run --extra test pytest -ra
 ```
 
-Run only Python unit tests:
+Run only Python unit/data/distribution tests without external runtimes:
 
 ```bash
-uv run --extra test pytest -m unit
+uv run --extra test pytest -m unit -ra
 ```
 
-Run only Inspector-based integration tests:
+For MCP integration, first prepare Node.js, uv, and the pinned Inspector once:
 
 ```bash
-uv run --extra test pytest -m integration
+uv sync --locked --extra test
+npm install --prefix .cache/inspector --no-audit --no-fund @modelcontextprotocol/inspector@0.21.2
+export TOPDRAWER_TEST_INSPECTOR_BIN="$PWD/.cache/inspector/node_modules/.bin/mcp-inspector"
 ```
 
-The integration tests use `npx @modelcontextprotocol/inspector` and require
-Node.js with `npx` available on `PATH`.
+The test-only override selects this executable; otherwise tests look for
+`mcp-inspector` on `PATH`. Tests do not download Inspector during execution.
+
+Run the same pytest selection as required CI, then check that nothing skipped:
+
+```bash
+uv run --no-sync pytest -m 'not render' --require-inspector -ra --junitxml=.cache/pytest-required.xml
+uv run --no-sync python tests/support/check_required_results.py .cache/pytest-required.xml
+```
+
+With TD and Ghostscript already installed, require actual rendering separately:
+
+```bash
+uv run --no-sync pytest -m render --require-render --require-inspector -ra
+```
+
+Executable overrides `TD_EXECUTABLE_PATH` and `GS_EXECUTABLE_PATH` also apply to
+these tests. `integration` includes both MCP-client and direct-render tests;
+`inspector` and `render` identify their respective prerequisites. Missing optional
+prerequisites may skip; required absence, invalid overrides, and attempted
+execution failures fail.
+
+Check wheel installation outside the source tree:
+
+```bash
+bash tests/support/package_smoke.sh
+```
+
+The required GitHub check **Pytest** covers non-render tests without skips and
+wheel installation. Its summary explicitly reports actual rendering and
+Codex/Copilot evaluation as not run. See the maintained
+[verification policy](docs/development-workflow.md#verification-tiers) for the
+scope and limitations; CI success does not prove visual or model behavior.

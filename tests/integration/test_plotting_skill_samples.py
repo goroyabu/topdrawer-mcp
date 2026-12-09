@@ -9,7 +9,7 @@ import pytest
 from topdrawer_mcp.render import generate_topdrawer_png, resolve_gs_executable, resolve_td_executable
 
 
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.render]
 SAMPLES = Path(__file__).resolve().parents[2] / "skills" / "topdrawer-plotting" / "assets" / "samples"
 
 
@@ -18,10 +18,7 @@ SAMPLES = Path(__file__).resolve().parents[2] / "skills" / "topdrawer-plotting" 
 def test_distributed_sample_renders_without_repository_siblings(
     name: str, explicit_paths: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
-    try:
-        td, gs = resolve_td_executable(), resolve_gs_executable()
-    except FileNotFoundError as exc:
-        pytest.skip(str(exc))
+    td, gs = resolve_td_executable(), resolve_gs_executable()
     if explicit_paths:
         monkeypatch.setenv("TD_EXECUTABLE_PATH", str(td))
         monkeypatch.setenv("GS_EXECUTABLE_PATH", str(gs))
@@ -45,11 +42,6 @@ def test_distributed_sample_renders_without_repository_siblings(
 
 
 def test_hiding_x_errors_and_overlaying_a_line_keeps_error_data(tmp_path: Path):
-    try:
-        resolve_td_executable()
-        resolve_gs_executable()
-    except FileNotFoundError as exc:
-        pytest.skip(str(exc))
     original = (SAMPLES / "error-bars.top").read_text()
     revised = original.replace("PLOT\n", "JOIN 1\nPLOT BLUE SIZE=2.5 XERROR=OFF\n")
     source = tmp_path / "revised.top"

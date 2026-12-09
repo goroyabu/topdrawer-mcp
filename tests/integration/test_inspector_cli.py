@@ -1,64 +1,20 @@
 from __future__ import annotations
 
-import json
 import os
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
 
 
-pytestmark = pytest.mark.integration
+from tests.support.verification import run_inspector
+
+pytestmark = [pytest.mark.integration, pytest.mark.inspector]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-INSPECTOR_PACKAGE = "@modelcontextprotocol/inspector@0.21.2"
-INSPECTOR_TIMEOUT_SECONDS = 10
 
 
 def _run_inspector(manual_path: Path, *args: str) -> dict:
-    if shutil.which("node") is None or shutil.which("npx") is None:
-        pytest.skip("Node.js and npx are required for Inspector integration tests")
-
-    env = os.environ.copy()
-    env.setdefault("NO_COLOR", "1")
-    env.setdefault("UV_CACHE_DIR", "/private/tmp/uv-cache")
-
-    command = [
-        "npx",
-        "-y",
-        INSPECTOR_PACKAGE,
-        "--cli",
-        "-e",
-        f"TOPDRAWER_MANUAL_PATH={manual_path}",
-        "uv",
-        "--directory",
-        str(REPO_ROOT),
-        "run",
-        "topdrawer-mcp",
-        *args,
-    ]
-    try:
-        result = subprocess.run(
-            command,
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=INSPECTOR_TIMEOUT_SECONDS,
-            cwd=REPO_ROOT,
-            env=env,
-        )
-    except subprocess.TimeoutExpired:
-        pytest.skip(
-            f"Inspector CLI did not complete within {INSPECTOR_TIMEOUT_SECONDS} seconds in this environment"
-        )
-    except subprocess.CalledProcessError as exc:
-        stderr = (exc.stderr or "").strip()
-        pytest.skip(
-            "Inspector CLI failed in this environment"
-            + (f": {stderr}" if stderr else "")
-        )
-    return json.loads(result.stdout)
+    return run_inspector(os.environ['TOPDRAWER_TEST_INSPECTOR_BIN'], REPO_ROOT, manual_path, *args)
 
 
 def test_inspector_lists_search_manual(write_manual):
@@ -336,10 +292,8 @@ def test_inspector_calls_get_server_runtime_info(write_manual):
     assert "render" in structured
 
 
+@pytest.mark.render
 def test_inspector_calls_render_topdrawer_file(write_manual, tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render Inspector integration tests")
-
     manual_path = write_manual("BARGRAPH command\n")
     input_path = tmp_path / "input.top"
     output_path = tmp_path / "output.png"
@@ -375,10 +329,8 @@ def test_inspector_calls_render_topdrawer_file(write_manual, tmp_path: Path):
     assert Path(structured["metadata"]["output_path"]).exists()
 
 
+@pytest.mark.render
 def test_inspector_calls_generate_topdrawer_png(write_manual, tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render Inspector integration tests")
-
     manual_path = write_manual("BARGRAPH command\n")
     output_path = tmp_path / "generated.png"
 
@@ -409,10 +361,8 @@ def test_inspector_calls_generate_topdrawer_png(write_manual, tmp_path: Path):
     assert Path(structured["metadata"]["output_path"]).exists()
 
 
+@pytest.mark.render
 def test_inspector_calls_render_topdrawer_script(write_manual, tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render Inspector integration tests")
-
     manual_path = write_manual("BARGRAPH command\n")
     output_path = tmp_path / "output-script.png"
 
@@ -437,10 +387,8 @@ def test_inspector_calls_render_topdrawer_script(write_manual, tmp_path: Path):
     assert Path(structured["metadata"]["output_path"]).exists()
 
 
+@pytest.mark.render(needs_gs=False)
 def test_inspector_calls_generate_topdrawer_postscript(write_manual, tmp_path: Path):
-    if shutil.which("td") is None:
-        pytest.skip("td is required for PostScript Inspector integration tests")
-
     manual_path = write_manual("BARGRAPH command\n")
     output_path = tmp_path / "generated.ps"
 
@@ -467,10 +415,8 @@ def test_inspector_calls_generate_topdrawer_postscript(write_manual, tmp_path: P
     assert Path(structured["metadata"]["output_path"]).exists()
 
 
+@pytest.mark.render
 def test_inspector_reads_generated_artifact_manifest_and_output(write_manual, tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render Inspector integration tests")
-
     manual_path = write_manual("BARGRAPH command\n")
     output_path = tmp_path / "generated-manifest.png"
 

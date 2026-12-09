@@ -3,12 +3,13 @@ name = "topdrawer-mcp"
 version = "1.0.0"
 requires-python = ">=3.11"
 dependencies = [
-    "mcp[cli]",
+    "mcp[cli]>=1,<2",
 ]
 
 [project.optional-dependencies]
 test = [
     "pytest",
+    "PyYAML>=6",
 ]
 
 [build-system]
@@ -26,4 +27,6 @@ where = ["src"]
 markers = [
     "unit: fast tests that exercise Python functions directly",
     "integration: tests that run external processes or MCP clients",
+    "inspector: tests requiring a prepared MCP Inspector",
+    "render: tests requiring actual TD rendering",
 ]

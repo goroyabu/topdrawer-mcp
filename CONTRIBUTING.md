@@ -80,7 +80,9 @@ point rather than duplicating the full policy.
 
 ## Testing and Verification
 
-Verify the relevant behavior before asking for review or merging.
+Verify the relevant behavior before asking for review or merging. Follow the
+[verification tiers and skip rules](docs/development-workflow.md#verification-tiers)
+and use the [README test commands](README.md#test).
 
 - run the tests that cover the changed area
 - run broader verification when the change affects shared behavior

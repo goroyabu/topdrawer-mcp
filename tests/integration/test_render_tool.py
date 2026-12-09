@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -9,24 +7,15 @@ import pytest
 from topdrawer_mcp import render
 
 
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.render]
 
 
 def _assert_png_file(path: Path):
     assert path.exists()
-    file_result = subprocess.run(
-        ["file", str(path)],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    assert "PNG image data" in file_result.stdout
+    assert path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 
 def test_render_topdrawer_input_renders_error_bar_sample(tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render integration tests")
-
     input_path = tmp_path / "input.top"
     output_path = tmp_path / "output.png"
     input_path.write_text(
@@ -52,9 +41,6 @@ def test_render_topdrawer_input_renders_error_bar_sample(tmp_path: Path):
 
 
 def test_render_topdrawer_input_renders_manual_style_symbol_sample(tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render integration tests")
-
     input_path = tmp_path / "manual-style.top"
     output_path = tmp_path / "manual-style.png"
     input_path.write_text(
@@ -82,9 +68,6 @@ def test_render_topdrawer_input_renders_manual_style_symbol_sample(tmp_path: Pat
 
 
 def test_render_topdrawer_input_fails_when_output_exists(tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render integration tests")
-
     input_path = tmp_path / "input.top"
     output_path = tmp_path / "output.png"
     input_path.write_text(
@@ -107,9 +90,6 @@ def test_render_topdrawer_input_fails_when_output_exists(tmp_path: Path):
 
 
 def test_render_topdrawer_source_text_renders_error_bar_sample(tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render integration tests")
-
     output_path = tmp_path / "inline-output.png"
 
     result = render.render_topdrawer_source_text(
@@ -129,9 +109,6 @@ def test_render_topdrawer_source_text_renders_error_bar_sample(tmp_path: Path):
 
 
 def test_render_topdrawer_source_text_renders_relative_data_file_from_base_dir(tmp_path: Path):
-    if shutil.which("td") is None or shutil.which("gs") is None:
-        pytest.skip("td and gs are required for render integration tests")
-
     base_dir = tmp_path / "sample"
     base_dir.mkdir()
     (base_dir / "dat").write_text("1 1\n2 4\n3 9\n", encoding="utf-8")
